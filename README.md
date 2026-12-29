@@ -133,3 +133,13 @@ Accessibility and responsiveness: semantic landmarks, a skip link, one `h1` per 
 - Try a larger LLM with the same guard, and sentence embeddings for free-text question matching.
 - Persist interview sessions on the server (the GraphQL `interview` and `askPatient` operations are stateless today) and extend the Preact dashboard to use them; this is proposed, not implemented.
 - Validate on real clinical data and review safety before any clinical use.
+
+## GitHub commit and push log
+
+Repository: https://github.com/dsorrent7yahoo/ddxplus-capstone, branch `main`, remote `origin`. Add a row after each commit and push (`git log --reverse --date=format:'%Y-%m-%d %H:%M' --pretty=format:'%h|%ad|%an|%s'`). A commit cannot contain its own hash, so the row for a README log update is added in the next commit.
+
+| Commit | Date (local) | Author | Message | Pushed to |
+|---|---|---|---|---|
+| `684c4f2` | 2026-12-28 20:01 | dsorrent7yahoo | DDXPlus capstone: analysis notebook, GraphQL API with self-test, and accessible Preact dashboard | `origin/main` (new public repo) |
+| `7a3f2c8` | 2026-12-28 20:09 | dsorrent7yahoo | README: add GitHub URL, quick start, repo contents and server entry points | `origin/main` |
+| `2c9613d` | 2026-12-28 20:12 | dsorrent7yahoo | Add sample self-test report (local path removed) | `origin/main` |
