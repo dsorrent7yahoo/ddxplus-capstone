@@ -1,0 +1,20 @@
+# Large / downloadable data (capstone_api.py downloads validate.csv automatically)
+validate.csv
+
+# Local LLM weights (re-created by the notebook / `capstone_api.py run llm`)
+llm_flan_t5_small/
+
+# Generated outputs
+capstone_outputs/selftest_report*.html
+dashboard/dist/
+dashboard/node_modules/
+dashboard/scripts/shots/
+
+# Scratch / tooling
+*.py.txt
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.env
+~$*

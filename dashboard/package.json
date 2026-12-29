@@ -1,0 +1,31 @@
+{
+  "name": "ddxplus-dashboard",
+  "version": "1.0.0",
+  "description": "Accessible Preact dashboard for the DDXPlus capstone GraphQL API",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src",
+    "a11y": "node scripts/a11y.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@preact/preset-vite": "^2.10.6",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "globals": "^17.15.1",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6"
+  }
+}
