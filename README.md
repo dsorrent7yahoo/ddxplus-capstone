@@ -4,6 +4,19 @@ A research-only notebook project that asks whether start-of-interview informatio
 
 > **Research use only.** The data are synthetic. Nothing here is a diagnosis, medication guidance or advice for patient care.
 
+**Repository:** https://github.com/dsorrent7yahoo/ddxplus-capstone (public, `main` branch)
+
+## Quick start
+
+```powershell
+git clone https://github.com/dsorrent7yahoo/ddxplus-capstone.git
+cd ddxplus-capstone
+python -m pip install pandas numpy scipy scikit-learn matplotlib transformers torch ipykernel "strawberry-graphql[fastapi]" fastapi uvicorn
+python capstone_api.py serve --selftest        # downloads validate.csv on first run, then serves on http://127.0.0.1:8000
+```
+
+Open http://127.0.0.1:8000/ for the dashboard and http://127.0.0.1:8000/graphql for the GraphQL endpoint. The dashboard is not committed pre-built (`dashboard/dist` is git-ignored), so build it once with `cd dashboard; npm install; npm run build`; until then `/` shows a landing page.
+
 ## What the notebook does
 
 1. Frames the business problem and key questions (sections 1-7).
@@ -29,6 +42,9 @@ Each results block in section 12 is followed by a written summary of what the nu
 | `capstone_outputs/` | Four charts, `capstone_summary.md` (answers to Q1-Q5), `capstone_deck.md` (Marp slides) and the latest `selftest_report*.html` |
 | `capstone_api.py` | GraphQL server (FastAPI + Strawberry) and command-line runner: the notebook's analyses as API operations, plus a self-test |
 | `dashboard/` | Accessible, responsive Preact + TypeScript dashboard that calls the GraphQL API |
+| `.gitignore` | Keeps `validate.csv`, `llm_flan_t5_small/`, `dashboard/node_modules`, `dashboard/dist`, self-test HTML reports and scratch files out of GitHub |
+
+The GitHub repository does not contain `validate.csv`, `llm_flan_t5_small/`, `node_modules` or `dist`. The first two are re-created automatically (download and `build_llm()`); the last two by `npm install` and `npm run build`.
 
 ## Data and provenance
 
@@ -83,7 +99,9 @@ python capstone_api.py schema                  # print the GraphQL schema
 python capstone_api.py run audit               # print one analysis (audit, tests, models, agent, llm-reliability, summary, all)
 ```
 
-- GraphQL endpoint: `http://127.0.0.1:8000/graphql` (the GraphiQL explorer opens there in a browser; `--no-ide` turns it off).
+- Dashboard: `http://127.0.0.1:8000/`. GraphQL endpoint: `http://127.0.0.1:8000/graphql` (the GraphiQL explorer opens there in a browser; `--no-ide` turns it off).
+- Server code: all in `capstone_api.py`. Process entry point is the `if __name__ == '__main__':` block, which calls `main()` (parses the CLI: self-test, `serve`, `schema`, `run`); `serve` ends in `uvicorn.run(create_app(), ...)`. `create_app()` builds the FastAPI app and mounts the Strawberry `GraphQLRouter` at `/graphql`. A module-level `app = create_app()` also allows `uvicorn capstone_api:app`.
+- Client code: `dashboard/src/api.ts` exports `api`, the browser-side client that POSTs GraphQL documents to `/graphql`. It is not part of the server.
 - Queries: `status`, `audit`, `tests`, `test(question)`, `models`, `agentEvaluation(n)`, `agentPatients`, `interview(input)`, `askPatient(input)`, `llmStatus`, `llmReliability(nPatients)`, `summary`, `deck`. Mutation: `buildLlm`.
 - Every analysis returns metrics, tables (pre-formatted text cells plus numeric-column flags), charts (base64 PNG with alt text) and notes. Inputs are range-checked and unexpected errors are masked.
 - `serve` hosts the built dashboard at `/` when `dashboard/dist` exists; otherwise `/` is a small landing page and `/report` shows the latest self-test report.
@@ -113,5 +131,5 @@ Accessibility and responsiveness: semantic landmarks, a skip link, one `h1` per 
 - Train and recalibrate a differential model, then re-evaluate differential recall.
 - Add cross-validation, subgroup and fairness analysis.
 - Try a larger LLM with the same guard, and sentence embeddings for free-text question matching.
-- Persist sessions behind FastAPI endpoints (`/session/start`, `/session/question`, `/session/summary`) and connect a React interface; these are proposed, not implemented.
+- Persist interview sessions on the server (the GraphQL `interview` and `askPatient` operations are stateless today) and extend the Preact dashboard to use them; this is proposed, not implemented.
 - Validate on real clinical data and review safety before any clinical use.
